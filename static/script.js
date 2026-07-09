@@ -15,15 +15,23 @@
 
   const COLORS = [
     'rgba(255,255,255,',      // white
+    'rgba(255,0,127,',        // hot pink
     'rgba(253,164,207,',      // soft pink
     'rgba(249,168,212,',      // rose pink
     'rgba(216,180,254,',      // lavender
     'rgba(196,181,253,',      // soft violet
+    'rgba(168,85,247,',       // vibrant purple
     'rgba(147,197,253,',      // sky blue
+    'rgba(59,130,246,',       // bright blue
+    'rgba(0,255,200,',        // cyan
     'rgba(167,243,208,',      // mint green
+    'rgba(34,197,94,',        // emerald green
     'rgba(253,230,138,',      // warm yellow
     'rgba(252,211,77,',       // golden
     'rgba(251,191,190,',      // peachy
+    'rgba(251,146,60,',       // coral orange
+    'rgba(239,68,68,',        // red-pink
+    'rgba(236,72,153,',       // fuchsia
   ];
 
   function buildStars() {
