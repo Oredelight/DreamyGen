@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamyGen ✨ — QR Code Generator</title>
+  <meta name="description" content="Generate beautiful, scannable QR codes for any URL or text. Free and instant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- Star canvas -->
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient blobs -->
+  <div class="blobs" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <div class="page">
+
+    <!-- Header -->
+    <header class="hero">
+      <div class="logo-gem" aria-hidden="true">🌸</div>
+      <h1 class="site-name">DreamyGen<span class="sparkle">✨</span></h1>
+      <p class="site-tagline">Turn any link into a dreamy QR code</p>
+    </header>
+
+    <!-- Card -->
+    <main class="card">
+
+      <!-- Left -->
+      <section class="panel panel-left" aria-label="QR generator settings">
+
+        <div class="field">
+          <label class="field-label" for="url-input">Your URL or Text</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+            </svg>
+            <input
+              id="url-input"
+              type="text"
+              placeholder="https://example.com"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" id="ec-label">Error Correction</label>
+          <div class="ec-row" role="group" aria-labelledby="ec-label">
+            <button class="ec-pill" data-level="L" id="ec-L" aria-pressed="false">
+              <span class="ec-letter">L</span>
+              <span class="ec-desc">Low&nbsp;·&nbsp;7%</span>
+            </button>
+            <button class="ec-pill active" data-level="M" id="ec-M" aria-pressed="true">
+              <span class="ec-letter">M</span>
+              <span class="ec-desc">Medium&nbsp;·&nbsp;15%</span>
+            </button>
+            <button class="ec-pill" data-level="Q" id="ec-Q" aria-pressed="false">
+              <span class="ec-letter">Q</span>
+              <span class="ec-desc">High&nbsp;·&nbsp;25%</span>
+            </button>
+            <button class="ec-pill" data-level="H" id="ec-H" aria-pressed="false">
+              <span class="ec-letter">H</span>
+              <span class="ec-desc">Max&nbsp;·&nbsp;30%</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="gen-btn" id="gen-btn" onclick="generateQR()">
+          <span class="gen-label" id="gen-label">Generate ✨</span>
+          <span class="gen-spinner" aria-hidden="true"></span>
+        </button>
+
+        <div class="error-box" id="error-box" role="alert" aria-live="assertive"></div>
+
+      </section>
+
+      <!-- Divider -->
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- Right -->
+      <section class="panel panel-right" aria-label="Generated QR code" id="right-panel">
+
+        <!-- Empty state -->
+        <div class="empty" id="empty-state">
+          <div class="empty-deco" aria-hidden="true">🎀</div>
+          <p class="empty-title">Your QR code will bloom here</p>
+          <p class="empty-hint">Paste a link and hit Generate ✨</p>
+        </div>
+
+        <!-- Result -->
+        <div class="result" id="result-panel" hidden>
+          <div class="qr-frame" id="qr-frame">
+            <img id="qr-img" src="" alt="Generated QR code" />
+          </div>
+          <p class="result-label" id="result-label"></p>
+          <button class="dl-btn" onclick="downloadQR()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Save PNG
+          </button>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="foot">Free · No sign-up · Works for any URL, link, or text 🌸</footer>
+
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
