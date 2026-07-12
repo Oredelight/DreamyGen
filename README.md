@@ -2,6 +2,8 @@
 
 A beautiful, fast, and easy-to-use QR code generator built with Flask, Pillow and qrcode[pil] with a dreamy interface featuring animated twinkling stars and a soft pink aesthetic.
 
+Check it out here: https://dreamygen.onrender.com/
+
 ## Features
 
  **Beautiful Interface** - Elegant dark theme with animated twinkling stars in multiple colors and ambient blob effects
